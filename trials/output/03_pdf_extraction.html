@@ -1,0 +1,319 @@
+<style>
+.lx-highlight { position: relative; border-radius:3px; padding:1px 2px;}
+.lx-highlight .lx-tooltip {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+  background: #333;
+  color: #fff;
+  text-align: left;
+  border-radius: 4px;
+  padding: 6px 8px;
+  position: absolute;
+  z-index: 1000;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  max-width: 240px;
+  white-space: normal;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+.lx-highlight:hover .lx-tooltip { visibility: visible; opacity:1; }
+.lx-animated-wrapper { max-width: 100%; font-family: Arial, sans-serif; }
+.lx-controls {
+  background: #fafafa; border: 1px solid #90caf9; border-radius: 8px;
+  padding: 12px; margin-bottom: 16px;
+}
+.lx-button-row {
+  display: flex; justify-content: center; gap: 8px; margin-bottom: 12px;
+}
+.lx-control-btn {
+  background: #4285f4; color: white; border: none; border-radius: 4px;
+  padding: 8px 16px; cursor: pointer; font-size: 13px; font-weight: 500;
+  transition: background-color 0.2s;
+}
+.lx-control-btn:hover { background: #3367d6; }
+.lx-progress-container {
+  margin-bottom: 8px;
+}
+.lx-progress-slider {
+  width: 100%; margin: 0; appearance: none; height: 6px;
+  background: #ddd; border-radius: 3px; outline: none;
+}
+.lx-progress-slider::-webkit-slider-thumb {
+  appearance: none; width: 18px; height: 18px; background: #4285f4;
+  border-radius: 50%; cursor: pointer;
+}
+.lx-progress-slider::-moz-range-thumb {
+  width: 18px; height: 18px; background: #4285f4; border-radius: 50%;
+  cursor: pointer; border: none;
+}
+.lx-status-text {
+  text-align: center; font-size: 12px; color: #666; margin-top: 4px;
+}
+.lx-text-window {
+  font-family: monospace; white-space: pre-wrap; border: 1px solid #90caf9;
+  padding: 12px; max-height: 260px; overflow-y: auto; margin-bottom: 12px;
+  line-height: 1.6;
+}
+.lx-attributes-panel {
+  background: #fafafa; border: 1px solid #90caf9; border-radius: 6px;
+  padding: 8px 10px; margin-top: 8px; font-size: 13px;
+}
+.lx-current-highlight {
+  border-bottom: 4px solid #ff4444;
+  font-weight: bold;
+  animation: lx-pulse 1s ease-in-out;
+}
+@keyframes lx-pulse {
+  0% { text-decoration-color: #ff4444; }
+  50% { text-decoration-color: #ff0000; }
+  100% { text-decoration-color: #ff4444; }
+}
+.lx-legend {
+  font-size: 12px; margin-bottom: 8px;
+  padding-bottom: 8px; border-bottom: 1px solid #e0e0e0;
+}
+.lx-label {
+  display: inline-block;
+  padding: 2px 4px;
+  border-radius: 3px;
+  margin-right: 4px;
+  color: #000;
+}
+.lx-attr-key {
+  font-weight: 600;
+  color: #1565c0;
+  letter-spacing: 0.3px;
+}
+.lx-attr-value {
+  font-weight: 400;
+  opacity: 0.85;
+  letter-spacing: 0.2px;
+}
+
+/* Add optimizations with larger fonts and better readability for GIFs */
+.lx-gif-optimized .lx-text-window { font-size: 16px; line-height: 1.8; }
+.lx-gif-optimized .lx-attributes-panel { font-size: 15px; }
+.lx-gif-optimized .lx-current-highlight { text-decoration-thickness: 4px; }
+</style>
+    <div class="lx-animated-wrapper lx-gif-optimized">
+      <div class="lx-attributes-panel">
+        <div class="lx-legend">Highlights Legend: <span class="lx-label" style="background-color:#D2E3FC;">author</span> <span class="lx-label" style="background-color:#C8E6C9;">key_finding</span> <span class="lx-label" style="background-color:#FEF0C3;">section_heading</span></div>
+        <div id="attributesContainer"></div>
+      </div>
+      <div class="lx-text-window" id="textWindow">
+        Provided proper attribution is provided, Google hereby grants permission to
+reproduce the tables and figures in this paper solely for use in journalistic or
+scholarly works.
+Attention Is All You Need
+<span class="lx-highlight lx-current-highlight" data-idx="0" style="background-color:#D2E3FC;">Ashish Vaswani</span>∗
+Google Brain
+avaswani@google.com
+<span class="lx-highlight" data-idx="1" style="background-color:#D2E3FC;">Noam Shazeer</span>∗
+Google Brain
+noam@google.com
+<span class="lx-highlight" data-idx="2" style="background-color:#D2E3FC;">Niki Parmar</span>∗
+Google Research
+nikip@google.com
+<span class="lx-highlight" data-idx="3" style="background-color:#D2E3FC;">Jakob Uszkoreit</span>∗
+Google Research
+usz@google.com
+<span class="lx-highlight" data-idx="4" style="background-color:#D2E3FC;">Llion Jones</span>∗
+Google Research
+llion@google.com
+<span class="lx-highlight" data-idx="5" style="background-color:#D2E3FC;">Aidan N. Gomez</span>∗ †
+University of Toronto
+aidan@cs.toronto.edu
+<span class="lx-highlight" data-idx="6" style="background-color:#D2E3FC;">Łukasz Kaiser</span> ∗
+Google Brain
+lukaszkaiser@google.com
+<span class="lx-highlight" data-idx="7" style="background-color:#D2E3FC;">Illia Polosukhin</span>∗ ‡
+illia.polosukhin@gmail.com
+<span class="lx-highlight" data-idx="8" style="background-color:#FEF0C3;">Abstract</span>
+The dominant sequence transduction models are based on complex recurrent or
+convolutional neural networks that include an encoder and a decoder. The best
+performing models also connect the encoder and decoder through an attention
+mechanism. <span class="lx-highlight" data-idx="9" style="background-color:#C8E6C9;">We propose a new simple network architecture, the Transformer,
+based solely on attention mechanisms, dispensing with recurrence and convolutions
+entirely.</span> <span class="lx-highlight" data-idx="10" style="background-color:#C8E6C9;">Experiments on two machine translation tasks show these models to
+be superior in quality while being more parallelizable and requiring significantly
+less time to train.</span> <span class="lx-highlight" data-idx="11" style="background-color:#C8E6C9;">Our model achieves 28.4 BLEU on the WMT 2014 English-
+to-German translation task, improving over the existing best results, including
+ensembles, by over 2 BLEU.</span> <span class="lx-highlight" data-idx="12" style="background-color:#C8E6C9;">On the WMT 2014 English-to-French translation task,
+our model establishes a new single-model state-of-the-art BLEU score of 41.8 after
+training for 3.5 days on eight GPUs, a small fraction of the training costs of the
+best models from the literature.</span> <span class="lx-highlight" data-idx="13" style="background-color:#C8E6C9;">We show that the Transformer generalizes well to
+other tasks by applying it successfully to English constituency parsing both with
+large and limited training data.</span>
+∗Equal contribution. Listing order is random. Jakob proposed replacing RNNs with self-attention and started
+the effort to evaluate this idea. <span class="lx-highlight" data-idx="14" style="background-color:#D2E3FC;">Ashish</span>, with <span class="lx-highlight" data-idx="15" style="background-color:#D2E3FC;">Illia</span>, designed and implemented the first Transformer models and
+has been crucially involved in every aspect of this work. <span class="lx-highlight" data-idx="16" style="background-color:#D2E3FC;">Noam</span> proposed scaled dot-product attention, multi-head
+attention and the parameter-free position representation and became the other person involved in nearly every
+detail. <span class="lx-highlight" data-idx="17" style="background-color:#D2E3FC;">Niki</span> designed, implemented, tuned and evaluated countless model variants in our original codebase and
+tensor2tensor. <span class="lx-highlight" data-idx="18" style="background-color:#D2E3FC;">Llion</span> also experimented with novel model variants, was responsible for our initial codebase, and
+efficient inference and visualizations. <span class="lx-highlight" data-idx="19" style="background-color:#D2E3FC;">Lukasz</span> and <span class="lx-highlight" data-idx="20" style="background-color:#D2E3FC;">Aidan</span> spent countless long days designing various parts of and
+implementing tensor2tensor, replacing our earlier codebase, greatly improving results and massively accelerating
+our research.
+†Work performed while at Google Brain.
+‡Work performed while at Google Research.
+31st Conference on Neural Information Processing Systems (NIPS 2017), Long Beach, CA, USA.
+arXiv:1706.03762v7  [cs.CL]  2 Aug 2023
+
+<span class="lx-highlight" data-idx="21" style="background-color:#FEF0C3;">1 Introduction</span>
+Recurrent neural networks, long short-term memory [13] and gated recurrent [7] neural networks
+in particular, have been firmly established as state of the art approaches in sequence modeling and
+transduction problems such as language modeling and machine translation [ 35, 2, 5]. Numerous
+efforts have since continued to push the boundaries of recurrent language models and encoder-decoder
+architectures [38, 24, 15].
+Recurrent models typically factor computation along the symbol positions of the input and output
+sequences. Aligning the positions to steps in computation time, they generate a sequence of hidden
+states ht, as a function of the previous hidden state ht−1 and the input for position t. This inherently
+sequential nature precludes parallelization within training examples, which becomes critical at longer
+sequence lengths, as memory constraints limit batching across examples. Recent work has achieved
+significant improvements in computational efficiency through factorization tricks [21] and conditional
+computation [32], while also improving model performance in case of the latter. The fundamental
+constraint of sequential computation, however, remains.
+Attention mechanisms have become an integral part of compelling sequence modeling and transduc-
+tion models in various tasks, allowing modeling of dependencies without regard to their distance in
+the input or output sequences [2, 19]. In all but a few cases [27], however, such attention mechanisms
+are used in conjunction with a recurrent network.
+<span class="lx-highlight" data-idx="22" style="background-color:#C8E6C9;">In this work we propose the Transformer, a model architecture eschewing recurrence and instead
+relying entirely on an attention mechanism to draw global dependencies between input and output.</span>
+<span class="lx-highlight" data-idx="23" style="background-color:#C8E6C9;">The Transformer allows for significantly more parallelization and can reach a new state of the art in
+translation quality after being trained for as little as twelve hours on eight P100 GPUs.</span>
+<span class="lx-highlight" data-idx="24" style="background-color:#FEF0C3;">2 Background</span>
+The goal of reducing sequential computation also forms the foundation of the Extended Neural GPU
+[16], ByteNet [18] and ConvS2S [9], all of which use convolutional neural networks as basic building
+block, computing hidden representations in parallel for all input and output positions. In these models,
+the number of operations required to relate signals from two arbitrary input or output positions grows
+in the distance between positions, linearly for ConvS2S and logarithmically for ByteNet. This makes
+it more difficult to learn dependencies between distant positions [ 12]. In the Transformer this is
+reduced to a constant number of operations, albeit at the cost of reduced effective resolution due
+to averaging attention-weighted positions, an effect we counteract with Multi-Head Attention as
+described in section 3.2.
+Self-attention, sometimes called intra-attention is an attention mechanism relating different positions
+of a single sequence in order to compute a representation of the sequence. Self-attention has been
+used successfully in a variety of tasks including reading comprehension, abstractive summarization,
+textual entailment and learning task-independent sentence representations [4, 27, 28, 22].
+End-to-end memory networks are based on a recurrent attention mechanism instead of sequence-
+aligned recurrence and have been shown to perform well on simple-language question answering and
+language modeling tasks [34].
+<span class="lx-highlight" data-idx="25" style="background-color:#C8E6C9;">To the best of our knowledge, however, the Transformer is the first transduction model relying
+entirely on self-attention to compute representations of its input and output without using sequence-
+aligned RNNs or convolution.</span> In the following sections, we will describe the Transformer, motivate
+self-attention and discuss its advantages over models such as [17, 18] and [9].
+<span class="lx-highlight" data-idx="26" style="background-color:#FEF0C3;">3 Model Architecture</span>
+Most competitive neural sequence transduction models have an encoder-decoder structure [5, 2, 35].
+Here, the encoder maps an input sequence of symbol representations (x1, ..., xn) to a sequence
+of continuous representations z = ( z1, ..., zn). Given z, the decoder then generates an output
+sequence (y1, ..., ym) of symbols one element at a time. At each step the model is auto-regressive
+[10], consuming the previously generated symbols as additional input when generating the next.
+2
+
+Figure 1: The Transformer - model architecture.
+<span class="lx-highlight" data-idx="27" style="background-color:#C8E6C9;">The Transformer follows this overall architecture using stacked self-attention and point-wise, fully
+connected layers for both the encoder and decoder, shown in the left and right halves of Figure 1,
+respectively.</span>
+<span class="lx-highlight" data-idx="28" style="background-color:#FEF0C3;">3.1 Encoder and Decoder Stacks</span>
+Encoder: <span class="lx-highlight" data-idx="29" style="background-color:#C8E6C9;">The encoder is composed of a stack of N = 6 identical layers.</span> Each layer has two
+sub-layers. The first is a multi-head self-attention mechanism, and the second is a simple, position-
+wise fully connected feed-forward network. We employ a residual connection [11] around each of
+the two sub-layers, followed by layer normalization [ 1]. That is, the output of each sub-layer is
+LayerNorm(x + Sublayer(x)), where Sublayer(x) is the function implemented by the sub-layer
+itself. To facilitate these residual connections, all sub-layers in the model, as well as the embedding
+layers, produce outputs of dimension dmodel = 512.
+Decoder: The decoder is also composed of a stack of N = 6 identical layers. In addition to the two
+sub-layers in each encoder layer, the decoder inserts a third sub-layer, which performs multi-head
+attention over the output of the encoder stack. Similar to the encoder, we employ residual connections
+around each of the sub-layers, followed by layer normalization. <span class="lx-highlight" data-idx="30" style="background-color:#C8E6C9;">We also modify the self-attention
+sub-layer in the decoder stack to prevent positions from attending to subsequent positions.</span> <span class="lx-highlight" data-idx="31" style="background-color:#C8E6C9;">This
+masking, combined with fact that the output embeddings are offset by one position, ensures that the
+predictions for position i can depend only on the known outputs at positions less than i.</span>
+<span class="lx-highlight" data-idx="32" style="background-color:#FEF0C3;">3.2 Attention</span>
+An attention function can be described as mapping a query and a set of key-value pairs to an output,
+where the query, keys, values, and output are all vectors. The output is computed as a weighted sum
+3
+      </div>
+      <div class="lx-controls">
+        <div class="lx-button-row">
+          <button class="lx-control-btn" onclick="playPause()">▶️ Play</button>
+          <button class="lx-control-btn" onclick="prevExtraction()">⏮ Previous</button>
+          <button class="lx-control-btn" onclick="nextExtraction()">⏭ Next</button>
+        </div>
+        <div class="lx-progress-container">
+          <input type="range" id="progressSlider" class="lx-progress-slider"
+                 min="0" max="32" value="0"
+                 onchange="jumpToExtraction(this.value)">
+        </div>
+        <div class="lx-status-text">
+          Entity <span id="entityInfo">1/33</span> |
+          Pos <span id="posInfo">[200-214]</span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function() {
+        const extractions = [{"index": 0, "class": "author", "text": "Ashish Vaswani", "color": "#D2E3FC", "startPos": 200, "endPos": 214, "beforeText": "reby grants permission to\nreproduce the tables and figures in this paper solely for use in journalistic or\nscholarly works.\nAttention Is All You Need\n", "extractionText": "Ashish Vaswani", "afterText": "\u2217\nGoogle Brain\navaswani@google.com\nNoam Shazeer\u2217\nGoogle Brain\nnoam@google.com\nNiki Parmar\u2217\nGoogle Research\nnikip@google.com\nJakob Uszkoreit\u2217\nGoogle Re", "attributesHtml": "<div><strong>class:</strong> author</div><div><strong>attributes:</strong> {}</div>"}, {"index": 1, "class": "author", "text": "Noam Shazeer", "color": "#D2E3FC", "startPos": 249, "endPos": 261, "beforeText": "d figures in this paper solely for use in journalistic or\nscholarly works.\nAttention Is All You Need\nAshish Vaswani\u2217\nGoogle Brain\navaswani@google.com\n", "extractionText": "Noam Shazeer", "afterText": "\u2217\nGoogle Brain\nnoam@google.com\nNiki Parmar\u2217\nGoogle Research\nnikip@google.com\nJakob Uszkoreit\u2217\nGoogle Research\nusz@google.com\nLlion Jones\u2217\nGoogle Resea", "attributesHtml": "<div><strong>class:</strong> author</div><div><strong>attributes:</strong> {}</div>"}, {"index": 2, "class": "author", "text": "Niki Parmar", "color": "#D2E3FC", "startPos": 292, "endPos": 303, "beforeText": "ournalistic or\nscholarly works.\nAttention Is All You Need\nAshish Vaswani\u2217\nGoogle Brain\navaswani@google.com\nNoam Shazeer\u2217\nGoogle Brain\nnoam@google.com\n", "extractionText": "Niki Parmar", "afterText": "\u2217\nGoogle Research\nnikip@google.com\nJakob Uszkoreit\u2217\nGoogle Research\nusz@google.com\nLlion Jones\u2217\nGoogle Research\nllion@google.com\nAidan N. Gomez\u2217 \u2020\nUni", "attributesHtml": "<div><strong>class:</strong> author</div><div><strong>attributes:</strong> {}</div>"}, {"index": 3, "class": "author", "text": "Jakob Uszkoreit", "color": "#D2E3FC", "startPos": 338, "endPos": 353, "beforeText": "ll You Need\nAshish Vaswani\u2217\nGoogle Brain\navaswani@google.com\nNoam Shazeer\u2217\nGoogle Brain\nnoam@google.com\nNiki Parmar\u2217\nGoogle Research\nnikip@google.com\n", "extractionText": "Jakob Uszkoreit", "afterText": "\u2217\nGoogle Research\nusz@google.com\nLlion Jones\u2217\nGoogle Research\nllion@google.com\nAidan N. Gomez\u2217 \u2020\nUniversity of Toronto\naidan@cs.toronto.edu\n\u0141ukasz Kai", "attributesHtml": "<div><strong>class:</strong> author</div><div><strong>attributes:</strong> {}</div>"}, {"index": 4, "class": "author", "text": "Llion Jones", "color": "#D2E3FC", "startPos": 386, "endPos": 397, "beforeText": "i@google.com\nNoam Shazeer\u2217\nGoogle Brain\nnoam@google.com\nNiki Parmar\u2217\nGoogle Research\nnikip@google.com\nJakob Uszkoreit\u2217\nGoogle Research\nusz@google.com\n", "extractionText": "Llion Jones", "afterText": "\u2217\nGoogle Research\nllion@google.com\nAidan N. Gomez\u2217 \u2020\nUniversity of Toronto\naidan@cs.toronto.edu\n\u0141ukasz Kaiser \u2217\nGoogle Brain\nlukaszkaiser@google.com\nI", "attributesHtml": "<div><strong>class:</strong> author</div><div><strong>attributes:</strong> {}</div>"}, {"index": 5, "class": "author", "text": "Aidan N. Gomez", "color": "#D2E3FC", "startPos": 432, "endPos": 446, "beforeText": "oogle.com\nNiki Parmar\u2217\nGoogle Research\nnikip@google.com\nJakob Uszkoreit\u2217\nGoogle Research\nusz@google.com\nLlion Jones\u2217\nGoogle Research\nllion@google.com\n", "extractionText": "Aidan N. Gomez", "afterText": "\u2217 \u2020\nUniversity of Toronto\naidan@cs.toronto.edu\n\u0141ukasz Kaiser \u2217\nGoogle Brain\nlukaszkaiser@google.com\nIllia Polosukhin\u2217 \u2021\nillia.polosukhin@gmail.com\nAbs", "attributesHtml": "<div><strong>class:</strong> author</div><div><strong>attributes:</strong> {}</div>"}, {"index": 6, "class": "author", "text": "\u0141ukasz Kaiser", "color": "#D2E3FC", "startPos": 493, "endPos": 506, "beforeText": " Uszkoreit\u2217\nGoogle Research\nusz@google.com\nLlion Jones\u2217\nGoogle Research\nllion@google.com\nAidan N. Gomez\u2217 \u2020\nUniversity of Toronto\naidan@cs.toronto.edu\n", "extractionText": "\u0141ukasz Kaiser", "afterText": " \u2217\nGoogle Brain\nlukaszkaiser@google.com\nIllia Polosukhin\u2217 \u2021\nillia.polosukhin@gmail.com\nAbstract\nThe dominant sequence transduction models are based on", "attributesHtml": "<div><strong>class:</strong> author</div><div><strong>attributes:</strong> {}</div>"}, {"index": 7, "class": "author", "text": "Illia Polosukhin", "color": "#D2E3FC", "startPos": 546, "endPos": 562, "beforeText": "s\u2217\nGoogle Research\nllion@google.com\nAidan N. Gomez\u2217 \u2020\nUniversity of Toronto\naidan@cs.toronto.edu\n\u0141ukasz Kaiser \u2217\nGoogle Brain\nlukaszkaiser@google.com\n", "extractionText": "Illia Polosukhin", "afterText": "\u2217 \u2021\nillia.polosukhin@gmail.com\nAbstract\nThe dominant sequence transduction models are based on complex recurrent or\nconvolutional neural networks that", "attributesHtml": "<div><strong>class:</strong> author</div><div><strong>attributes:</strong> {}</div>"}, {"index": 8, "class": "section_heading", "text": "Abstract", "color": "#FEF0C3", "startPos": 593, "endPos": 601, "beforeText": "mez\u2217 \u2020\nUniversity of Toronto\naidan@cs.toronto.edu\n\u0141ukasz Kaiser \u2217\nGoogle Brain\nlukaszkaiser@google.com\nIllia Polosukhin\u2217 \u2021\nillia.polosukhin@gmail.com\n", "extractionText": "Abstract", "afterText": "\nThe dominant sequence transduction models are based on complex recurrent or\nconvolutional neural networks that include an encoder and a decoder. The ", "attributesHtml": "<div><strong>class:</strong> section_heading</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">level</span>: <span class=\"lx-attr-value\">major</span>}</div>"}, {"index": 9, "class": "key_finding", "text": "We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely.", "color": "#C8E6C9", "startPos": 843, "endPos": 997, "beforeText": "eural networks that include an encoder and a decoder. The best\nperforming models also connect the encoder and decoder through an attention\nmechanism. ", "extractionText": "We propose a new simple network architecture, the Transformer,\nbased solely on attention mechanisms, dispensing with recurrence and convolutions\nentirely.", "afterText": " Experiments on two machine translation tasks show these models to\nbe superior in quality while being more parallelizable and requiring significantly\n", "attributesHtml": "<div><strong>class:</strong> key_finding</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">type</span>: <span class=\"lx-attr-value\">contribution</span>}</div>"}, {"index": 10, "class": "key_finding", "text": "Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train.", "color": "#C8E6C9", "startPos": 998, "endPos": 1166, "beforeText": "opose a new simple network architecture, the Transformer,\nbased solely on attention mechanisms, dispensing with recurrence and convolutions\nentirely. ", "extractionText": "Experiments on two machine translation tasks show these models to\nbe superior in quality while being more parallelizable and requiring significantly\nless time to train.", "afterText": " Our model achieves 28.4 BLEU on the WMT 2014 English-\nto-German translation task, improving over the existing best results, including\nensembles, by o", "attributesHtml": "<div><strong>class:</strong> key_finding</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">type</span>: <span class=\"lx-attr-value\">claim</span>}</div>"}, {"index": 11, "class": "key_finding", "text": "Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task, improving over the existing best results, including ensembles, by over 2 BLEU.", "color": "#C8E6C9", "startPos": 1167, "endPos": 1327, "beforeText": "machine translation tasks show these models to\nbe superior in quality while being more parallelizable and requiring significantly\nless time to train. ", "extractionText": "Our model achieves 28.4 BLEU on the WMT 2014 English-\nto-German translation task, improving over the existing best results, including\nensembles, by over 2 BLEU.", "afterText": " On the WMT 2014 English-to-French translation task,\nour model establishes a new single-model state-of-the-art BLEU score of 41.8 after\ntraining for 3", "attributesHtml": "<div><strong>class:</strong> key_finding</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">type</span>: <span class=\"lx-attr-value\">result</span>, <span class=\"lx-attr-key\">metric</span>: <span class=\"lx-attr-value\">BLEU</span>, <span class=\"lx-attr-key\">value</span>: <span class=\"lx-attr-value\">28.4</span>}</div>"}, {"index": 12, "class": "key_finding", "text": "On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature.", "color": "#C8E6C9", "startPos": 1328, "endPos": 1578, "beforeText": "chieves 28.4 BLEU on the WMT 2014 English-\nto-German translation task, improving over the existing best results, including\nensembles, by over 2 BLEU. ", "extractionText": "On the WMT 2014 English-to-French translation task,\nour model establishes a new single-model state-of-the-art BLEU score of 41.8 after\ntraining for 3.5 days on eight GPUs, a small fraction of the training costs of the\nbest models from the literature.", "afterText": " We show that the Transformer generalizes well to\nother tasks by applying it successfully to English constituency parsing both with\nlarge and limited ", "attributesHtml": "<div><strong>class:</strong> key_finding</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">type</span>: <span class=\"lx-attr-value\">result</span>, <span class=\"lx-attr-key\">metric</span>: <span class=\"lx-attr-value\">BLEU</span>, <span class=\"lx-attr-key\">value</span>: <span class=\"lx-attr-value\">41.8</span>}</div>"}, {"index": 13, "class": "key_finding", "text": "We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.", "color": "#C8E6C9", "startPos": 1579, "endPos": 1742, "beforeText": "-the-art BLEU score of 41.8 after\ntraining for 3.5 days on eight GPUs, a small fraction of the training costs of the\nbest models from the literature. ", "extractionText": "We show that the Transformer generalizes well to\nother tasks by applying it successfully to English constituency parsing both with\nlarge and limited training data.", "afterText": "\n\u2217Equal contribution. Listing order is random. Jakob proposed replacing RNNs with self-attention and started\nthe effort to evaluate this idea. Ashish,", "attributesHtml": "<div><strong>class:</strong> key_finding</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">type</span>: <span class=\"lx-attr-value\">claim</span>}</div>"}, {"index": 14, "class": "author", "text": "Ashish", "color": "#D2E3FC", "startPos": 1885, "endPos": 1891, "beforeText": "g data.\n\u2217Equal contribution. Listing order is random. Jakob proposed replacing RNNs with self-attention and started\nthe effort to evaluate this idea. ", "extractionText": "Ashish", "afterText": ", with Illia, designed and implemented the first Transformer models and\nhas been crucially involved in every aspect of this work. Noam proposed scaled", "attributesHtml": "<div><strong>class:</strong> author</div><div><strong>attributes:</strong> {}</div>"}, {"index": 15, "class": "author", "text": "Illia", "color": "#D2E3FC", "startPos": 1898, "endPos": 1903, "beforeText": "l contribution. Listing order is random. Jakob proposed replacing RNNs with self-attention and started\nthe effort to evaluate this idea. Ashish, with ", "extractionText": "Illia", "afterText": ", designed and implemented the first Transformer models and\nhas been crucially involved in every aspect of this work. Noam proposed scaled dot-product", "attributesHtml": "<div><strong>class:</strong> author</div><div><strong>attributes:</strong> {}</div>"}, {"index": 16, "class": "author", "text": "Noam", "color": "#D2E3FC", "startPos": 2021, "endPos": 2025, "beforeText": "te this idea. Ashish, with Illia, designed and implemented the first Transformer models and\nhas been crucially involved in every aspect of this work. ", "extractionText": "Noam", "afterText": " proposed scaled dot-product attention, multi-head\nattention and the parameter-free position representation and became the other person involved in ne", "attributesHtml": "<div><strong>class:</strong> author</div><div><strong>attributes:</strong> {}</div>"}, {"index": 17, "class": "author", "text": "Niki", "color": "#D2E3FC", "startPos": 2194, "endPos": 2198, "beforeText": "t-product attention, multi-head\nattention and the parameter-free position representation and became the other person involved in nearly every\ndetail. ", "extractionText": "Niki", "afterText": " designed, implemented, tuned and evaluated countless model variants in our original codebase and\ntensor2tensor. Llion also experimented with novel mo", "attributesHtml": "<div><strong>class:</strong> author</div><div><strong>attributes:</strong> {}</div>"}, {"index": 18, "class": "author", "text": "Llion", "color": "#D2E3FC", "startPos": 2311, "endPos": 2316, "beforeText": "involved in nearly every\ndetail. Niki designed, implemented, tuned and evaluated countless model variants in our original codebase and\ntensor2tensor. ", "extractionText": "Llion", "afterText": " also experimented with novel model variants, was responsible for our initial codebase, and\nefficient inference and visualizations. Lukasz and Aidan s", "attributesHtml": "<div><strong>class:</strong> author</div><div><strong>attributes:</strong> {}</div>"}, {"index": 19, "class": "author", "text": "Lukasz", "color": "#D2E3FC", "startPos": 2448, "endPos": 2454, "beforeText": "nsor2tensor. Llion also experimented with novel model variants, was responsible for our initial codebase, and\nefficient inference and visualizations. ", "extractionText": "Lukasz", "afterText": " and Aidan spent countless long days designing various parts of and\nimplementing tensor2tensor, replacing our earlier codebase, greatly improving resu", "attributesHtml": "<div><strong>class:</strong> author</div><div><strong>attributes:</strong> {}</div>"}, {"index": 20, "class": "author", "text": "Aidan", "color": "#D2E3FC", "startPos": 2459, "endPos": 2464, "beforeText": ". Llion also experimented with novel model variants, was responsible for our initial codebase, and\nefficient inference and visualizations. Lukasz and ", "extractionText": "Aidan", "afterText": " spent countless long days designing various parts of and\nimplementing tensor2tensor, replacing our earlier codebase, greatly improving results and ma", "attributesHtml": "<div><strong>class:</strong> author</div><div><strong>attributes:</strong> {}</div>"}, {"index": 21, "class": "section_heading", "text": "1 Introduction", "color": "#FEF0C3", "startPos": 2862, "endPos": 2876, "beforeText": " Google Research.\n31st Conference on Neural Information Processing Systems (NIPS 2017), Long Beach, CA, USA.\narXiv:1706.03762v7  [cs.CL]  2 Aug 2023\n\n", "extractionText": "1 Introduction", "afterText": "\nRecurrent neural networks, long short-term memory [13] and gated recurrent [7] neural networks\nin particular, have been firmly established as state o", "attributesHtml": "<div><strong>class:</strong> section_heading</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">level</span>: <span class=\"lx-attr-value\">major</span>}</div>"}, {"index": 22, "class": "key_finding", "text": "In this work we propose the Transformer, a model architecture eschewing recurrence and instead relying entirely on an attention mechanism to draw global dependencies between input and output.", "color": "#C8E6C9", "startPos": 4400, "endPos": 4591, "beforeText": " input or output sequences [2, 19]. In all but a few cases [27], however, such attention mechanisms\nare used in conjunction with a recurrent network.\n", "extractionText": "In this work we propose the Transformer, a model architecture eschewing recurrence and instead\nrelying entirely on an attention mechanism to draw global dependencies between input and output.", "afterText": "\nThe Transformer allows for significantly more parallelization and can reach a new state of the art in\ntranslation quality after being trained for as ", "attributesHtml": "<div><strong>class:</strong> key_finding</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">type</span>: <span class=\"lx-attr-value\">contribution</span>}</div>"}, {"index": 23, "class": "key_finding", "text": "The Transformer allows for significantly more parallelization and can reach a new state of the art in translation quality after being trained for as little as twelve hours on eight P100 GPUs.", "color": "#C8E6C9", "startPos": 4592, "endPos": 4783, "beforeText": " model architecture eschewing recurrence and instead\nrelying entirely on an attention mechanism to draw global dependencies between input and output.\n", "extractionText": "The Transformer allows for significantly more parallelization and can reach a new state of the art in\ntranslation quality after being trained for as little as twelve hours on eight P100 GPUs.", "afterText": "\n2 Background\nThe goal of reducing sequential computation also forms the foundation of the Extended Neural GPU\n[16], ByteNet [18] and ConvS2S [9], all", "attributesHtml": "<div><strong>class:</strong> key_finding</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">type</span>: <span class=\"lx-attr-value\">result</span>, <span class=\"lx-attr-key\">metric</span>: <span class=\"lx-attr-value\">translation quality</span>, <span class=\"lx-attr-key\">value</span>: <span class=\"lx-attr-value\">new state of the art</span>}</div>"}, {"index": 24, "class": "section_heading", "text": "2 Background", "color": "#FEF0C3", "startPos": 4784, "endPos": 4796, "beforeText": "ore parallelization and can reach a new state of the art in\ntranslation quality after being trained for as little as twelve hours on eight P100 GPUs.\n", "extractionText": "2 Background", "afterText": "\nThe goal of reducing sequential computation also forms the foundation of the Extended Neural GPU\n[16], ByteNet [18] and ConvS2S [9], all of which use", "attributesHtml": "<div><strong>class:</strong> section_heading</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">level</span>: <span class=\"lx-attr-value\">major</span>}</div>"}, {"index": 25, "class": "key_finding", "text": "To the best of our knowledge, however, the Transformer is the first transduction model relying entirely on self-attention to compute representations of its input and output without using sequence-aligned RNNs or convolution.", "color": "#C8E6C9", "startPos": 6238, "endPos": 6463, "beforeText": "m instead of sequence-\naligned recurrence and have been shown to perform well on simple-language question answering and\nlanguage modeling tasks [34].\n", "extractionText": "To the best of our knowledge, however, the Transformer is the first transduction model relying\nentirely on self-attention to compute representations of its input and output without using sequence-\naligned RNNs or convolution.", "afterText": " In the following sections, we will describe the Transformer, motivate\nself-attention and discuss its advantages over models such as [17, 18] and [9].", "attributesHtml": "<div><strong>class:</strong> key_finding</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">type</span>: <span class=\"lx-attr-value\">contribution</span>}</div>"}, {"index": 26, "class": "section_heading", "text": "3 Model Architecture", "color": "#FEF0C3", "startPos": 6614, "endPos": 6634, "beforeText": "In the following sections, we will describe the Transformer, motivate\nself-attention and discuss its advantages over models such as [17, 18] and [9].\n", "extractionText": "3 Model Architecture", "afterText": "\nMost competitive neural sequence transduction models have an encoder-decoder structure [5, 2, 35].\nHere, the encoder maps an input sequence of symbol", "attributesHtml": "<div><strong>class:</strong> section_heading</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">level</span>: <span class=\"lx-attr-value\">major</span>}</div>"}, {"index": 27, "class": "key_finding", "text": "The Transformer follows this overall architecture using stacked self-attention and point-wise, fully connected layers for both the encoder and decoder, shown in the left and right halves of Figure 1, respectively.", "color": "#C8E6C9", "startPos": 7170, "endPos": 7383, "beforeText": "ive\n[10], consuming the previously generated symbols as additional input when generating the next.\n2\n\nFigure 1: The Transformer - model architecture.\n", "extractionText": "The Transformer follows this overall architecture using stacked self-attention and point-wise, fully\nconnected layers for both the encoder and decoder, shown in the left and right halves of Figure 1,\nrespectively.", "afterText": "\n3.1 Encoder and Decoder Stacks\nEncoder: The encoder is composed of a stack of N = 6 identical layers. Each layer has two\nsub-layers. The first is a m", "attributesHtml": "<div><strong>class:</strong> key_finding</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">type</span>: <span class=\"lx-attr-value\">contribution</span>}</div>"}, {"index": 28, "class": "section_heading", "text": "3.1 Encoder and Decoder Stacks", "color": "#FEF0C3", "startPos": 7384, "endPos": 7414, "beforeText": "self-attention and point-wise, fully\nconnected layers for both the encoder and decoder, shown in the left and right halves of Figure 1,\nrespectively.\n", "extractionText": "3.1 Encoder and Decoder Stacks", "afterText": "\nEncoder: The encoder is composed of a stack of N = 6 identical layers. Each layer has two\nsub-layers. The first is a multi-head self-attention mechan", "attributesHtml": "<div><strong>class:</strong> section_heading</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">level</span>: <span class=\"lx-attr-value\">major</span>}</div>"}, {"index": 29, "class": "key_finding", "text": "The encoder is composed of a stack of N = 6 identical layers.", "color": "#C8E6C9", "startPos": 7424, "endPos": 7485, "beforeText": "nected layers for both the encoder and decoder, shown in the left and right halves of Figure 1,\nrespectively.\n3.1 Encoder and Decoder Stacks\nEncoder: ", "extractionText": "The encoder is composed of a stack of N = 6 identical layers.", "afterText": " Each layer has two\nsub-layers. The first is a multi-head self-attention mechanism, and the second is a simple, position-\nwise fully connected feed-fo", "attributesHtml": "<div><strong>class:</strong> key_finding</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">type</span>: <span class=\"lx-attr-value\">contribution</span>}</div>"}, {"index": 30, "class": "key_finding", "text": "We also modify the self-attention sub-layer in the decoder stack to prevent positions from attending to subsequent positions.", "color": "#C8E6C9", "startPos": 8412, "endPos": 8537, "beforeText": "e output of the encoder stack. Similar to the encoder, we employ residual connections\naround each of the sub-layers, followed by layer normalization. ", "extractionText": "We also modify the self-attention\nsub-layer in the decoder stack to prevent positions from attending to subsequent positions.", "afterText": " This\nmasking, combined with fact that the output embeddings are offset by one position, ensures that the\npredictions for position i can depend only o", "attributesHtml": "<div><strong>class:</strong> key_finding</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">type</span>: <span class=\"lx-attr-value\">contribution</span>}</div>"}, {"index": 31, "class": "key_finding", "text": "This masking, combined with fact that the output embeddings are offset by one position, ensures that the predictions for position i can depend only on the known outputs at positions less than i.", "color": "#C8E6C9", "startPos": 8538, "endPos": 8732, "beforeText": "by layer normalization. We also modify the self-attention\nsub-layer in the decoder stack to prevent positions from attending to subsequent positions. ", "extractionText": "This\nmasking, combined with fact that the output embeddings are offset by one position, ensures that the\npredictions for position i can depend only on the known outputs at positions less than i.", "afterText": "\n3.2 Attention\nAn attention function can be described as mapping a query and a set of key-value pairs to an output,\nwhere the query, keys, values, and", "attributesHtml": "<div><strong>class:</strong> key_finding</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">type</span>: <span class=\"lx-attr-value\">claim</span>}</div>"}, {"index": 32, "class": "section_heading", "text": "3.2 Attention", "color": "#FEF0C3", "startPos": 8733, "endPos": 8746, "beforeText": "put embeddings are offset by one position, ensures that the\npredictions for position i can depend only on the known outputs at positions less than i.\n", "extractionText": "3.2 Attention", "afterText": "\nAn attention function can be described as mapping a query and a set of key-value pairs to an output,\nwhere the query, keys, values, and output are al", "attributesHtml": "<div><strong>class:</strong> section_heading</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">level</span>: <span class=\"lx-attr-value\">major</span>}</div>"}];
+        let currentIndex = 0;
+        let isPlaying = false;
+        let animationInterval = null;
+        let animationSpeed = 1.0;
+
+        function updateDisplay() {
+          const extraction = extractions[currentIndex];
+          if (!extraction) return;
+
+          document.getElementById('attributesContainer').innerHTML = extraction.attributesHtml;
+          document.getElementById('entityInfo').textContent = (currentIndex + 1) + '/' + extractions.length;
+          document.getElementById('posInfo').textContent = '[' + extraction.startPos + '-' + extraction.endPos + ']';
+          document.getElementById('progressSlider').value = currentIndex;
+
+          const playBtn = document.querySelector('.lx-control-btn');
+          if (playBtn) playBtn.textContent = isPlaying ? '⏸ Pause' : '▶️ Play';
+
+          const prevHighlight = document.querySelector('.lx-text-window .lx-current-highlight');
+          if (prevHighlight) prevHighlight.classList.remove('lx-current-highlight');
+          const currentSpan = document.querySelector('.lx-text-window span[data-idx="' + currentIndex + '"]');
+          if (currentSpan) {
+            currentSpan.classList.add('lx-current-highlight');
+            currentSpan.scrollIntoView({block: 'center', behavior: 'smooth'});
+          }
+        }
+
+        function nextExtraction() {
+          currentIndex = (currentIndex + 1) % extractions.length;
+          updateDisplay();
+        }
+
+        function prevExtraction() {
+          currentIndex = (currentIndex - 1 + extractions.length) % extractions.length;
+          updateDisplay();
+        }
+
+        function jumpToExtraction(index) {
+          currentIndex = parseInt(index);
+          updateDisplay();
+        }
+
+        function playPause() {
+          if (isPlaying) {
+            clearInterval(animationInterval);
+            isPlaying = false;
+          } else {
+            animationInterval = setInterval(nextExtraction, animationSpeed * 1000);
+            isPlaying = true;
+          }
+          updateDisplay();
+        }
+
+        window.playPause = playPause;
+        window.nextExtraction = nextExtraction;
+        window.prevExtraction = prevExtraction;
+        window.jumpToExtraction = jumpToExtraction;
+
+        updateDisplay();
+      })();
+    </script>

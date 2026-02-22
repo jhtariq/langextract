@@ -1,0 +1,232 @@
+<style>
+.lx-highlight { position: relative; border-radius:3px; padding:1px 2px;}
+.lx-highlight .lx-tooltip {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+  background: #333;
+  color: #fff;
+  text-align: left;
+  border-radius: 4px;
+  padding: 6px 8px;
+  position: absolute;
+  z-index: 1000;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  max-width: 240px;
+  white-space: normal;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+.lx-highlight:hover .lx-tooltip { visibility: visible; opacity:1; }
+.lx-animated-wrapper { max-width: 100%; font-family: Arial, sans-serif; }
+.lx-controls {
+  background: #fafafa; border: 1px solid #90caf9; border-radius: 8px;
+  padding: 12px; margin-bottom: 16px;
+}
+.lx-button-row {
+  display: flex; justify-content: center; gap: 8px; margin-bottom: 12px;
+}
+.lx-control-btn {
+  background: #4285f4; color: white; border: none; border-radius: 4px;
+  padding: 8px 16px; cursor: pointer; font-size: 13px; font-weight: 500;
+  transition: background-color 0.2s;
+}
+.lx-control-btn:hover { background: #3367d6; }
+.lx-progress-container {
+  margin-bottom: 8px;
+}
+.lx-progress-slider {
+  width: 100%; margin: 0; appearance: none; height: 6px;
+  background: #ddd; border-radius: 3px; outline: none;
+}
+.lx-progress-slider::-webkit-slider-thumb {
+  appearance: none; width: 18px; height: 18px; background: #4285f4;
+  border-radius: 50%; cursor: pointer;
+}
+.lx-progress-slider::-moz-range-thumb {
+  width: 18px; height: 18px; background: #4285f4; border-radius: 50%;
+  cursor: pointer; border: none;
+}
+.lx-status-text {
+  text-align: center; font-size: 12px; color: #666; margin-top: 4px;
+}
+.lx-text-window {
+  font-family: monospace; white-space: pre-wrap; border: 1px solid #90caf9;
+  padding: 12px; max-height: 260px; overflow-y: auto; margin-bottom: 12px;
+  line-height: 1.6;
+}
+.lx-attributes-panel {
+  background: #fafafa; border: 1px solid #90caf9; border-radius: 6px;
+  padding: 8px 10px; margin-top: 8px; font-size: 13px;
+}
+.lx-current-highlight {
+  border-bottom: 4px solid #ff4444;
+  font-weight: bold;
+  animation: lx-pulse 1s ease-in-out;
+}
+@keyframes lx-pulse {
+  0% { text-decoration-color: #ff4444; }
+  50% { text-decoration-color: #ff0000; }
+  100% { text-decoration-color: #ff4444; }
+}
+.lx-legend {
+  font-size: 12px; margin-bottom: 8px;
+  padding-bottom: 8px; border-bottom: 1px solid #e0e0e0;
+}
+.lx-label {
+  display: inline-block;
+  padding: 2px 4px;
+  border-radius: 3px;
+  margin-right: 4px;
+  color: #000;
+}
+.lx-attr-key {
+  font-weight: 600;
+  color: #1565c0;
+  letter-spacing: 0.3px;
+}
+.lx-attr-value {
+  font-weight: 400;
+  opacity: 0.85;
+  letter-spacing: 0.2px;
+}
+
+/* Add optimizations with larger fonts and better readability for GIFs */
+.lx-gif-optimized .lx-text-window { font-size: 16px; line-height: 1.8; }
+.lx-gif-optimized .lx-attributes-panel { font-size: 15px; }
+.lx-gif-optimized .lx-current-highlight { text-decoration-thickness: 4px; }
+</style>
+    <div class="lx-animated-wrapper lx-gif-optimized">
+      <div class="lx-attributes-panel">
+        <div class="lx-legend">Highlights Legend: <span class="lx-label" style="background-color:#D2E3FC;">action_item</span> <span class="lx-label" style="background-color:#C8E6C9;">date</span> <span class="lx-label" style="background-color:#FEF0C3;">recipient</span> <span class="lx-label" style="background-color:#F9DEDC;">sender</span> <span class="lx-label" style="background-color:#FFDDBE;">sentiment</span> <span class="lx-label" style="background-color:#EADDFF;">subject</span></div>
+        <div id="attributesContainer"></div>
+      </div>
+      <div class="lx-text-window" id="textWindow">
+        From: <span class="lx-highlight lx-current-highlight" data-idx="0" style="background-color:#F9DEDC;">priya.sharma@startup.io</span>
+To: <span class="lx-highlight" data-idx="1" style="background-color:#FEF0C3;">team@startup.io</span>
+Date: <span class="lx-highlight" data-idx="2" style="background-color:#C8E6C9;">Wed, 19 Feb 2025 08:30:00</span>
+Subject: <span class="lx-highlight" data-idx="3" style="background-color:#EADDFF;">Product launch checklist — action items</span>
+
+Hi team,
+
+Following yesterday&#x27;s sync, here are the outstanding items:
+
+1. Dev team: <span class="lx-highlight" data-idx="4" style="background-color:#D2E3FC;">complete the payment integration by Feb 24.</span>
+2. Marketing: <span class="lx-highlight" data-idx="5" style="background-color:#D2E3FC;">publish the blog post draft for review by Feb 21.</span>
+3. Design: <span class="lx-highlight" data-idx="6" style="background-color:#D2E3FC;">finalize the landing page hero image today.</span>
+
+<span class="lx-highlight" data-idx="7" style="background-color:#D2E3FC;">Let me know if there are any blockers.</span> <span class="lx-highlight" data-idx="8" style="background-color:#FFDDBE;">We&#x27;re on a tight deadline!</span>
+
+Best,
+Priya
+
+---
+
+From: <span class="lx-highlight" data-idx="9" style="background-color:#F9DEDC;">liam.oconnor@startup.io</span>
+To: <span class="lx-highlight" data-idx="10" style="background-color:#FEF0C3;">priya.sharma@startup.io</span>
+Date: <span class="lx-highlight" data-idx="11" style="background-color:#C8E6C9;">Wed, 19 Feb 2025 09:05:00</span>
+Subject: <span class="lx-highlight" data-idx="12" style="background-color:#EADDFF;">Re: Product launch checklist — action items</span>
+
+Hi Priya,
+
+<span class="lx-highlight" data-idx="13" style="background-color:#FFDDBE;">Payment integration is 80% done — we hit a Stripe webhook issue.</span>
+I&#x27;ll need an extension until Feb 26. <span class="lx-highlight" data-idx="14" style="background-color:#D2E3FC;">Can you approve that?</span>
+
+Also flagging: <span class="lx-highlight" data-idx="15" style="background-color:#FFDDBE;">we have a staging outage right now</span>, <span class="lx-highlight" data-idx="16" style="background-color:#D2E3FC;">please loop in DevOps immediately.</span>
+
+Liam
+
+---
+
+From: <span class="lx-highlight" data-idx="17" style="background-color:#F9DEDC;">devops@startup.io</span>
+To: <span class="lx-highlight" data-idx="18" style="background-color:#FEF0C3;">team@startup.io</span>
+Date: <span class="lx-highlight" data-idx="19" style="background-color:#C8E6C9;">Wed, 19 Feb 2025 09:20:00</span>
+Subject: <span class="lx-highlight" data-idx="20" style="background-color:#EADDFF;">URGENT: Staging environment restored</span>
+
+<span class="lx-highlight" data-idx="21" style="background-color:#FFDDBE;">Staging is back online as of 09:18 UTC.</span> Root cause was a misconfigured load balancer.
+Post-mortem scheduled for Thu Feb 20 at 14:00 UTC. <span class="lx-highlight" data-idx="22" style="background-color:#D2E3FC;">All leads must attend.</span>
+
+      </div>
+      <div class="lx-controls">
+        <div class="lx-button-row">
+          <button class="lx-control-btn" onclick="playPause()">▶️ Play</button>
+          <button class="lx-control-btn" onclick="prevExtraction()">⏮ Previous</button>
+          <button class="lx-control-btn" onclick="nextExtraction()">⏭ Next</button>
+        </div>
+        <div class="lx-progress-container">
+          <input type="range" id="progressSlider" class="lx-progress-slider"
+                 min="0" max="22" value="0"
+                 onchange="jumpToExtraction(this.value)">
+        </div>
+        <div class="lx-status-text">
+          Entity <span id="entityInfo">1/23</span> |
+          Pos <span id="posInfo">[6-29]</span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function() {
+        const extractions = [{"index": 0, "class": "sender", "text": "priya.sharma@startup.io", "color": "#F9DEDC", "startPos": 6, "endPos": 29, "beforeText": "From: ", "extractionText": "priya.sharma@startup.io", "afterText": "\nTo: team@startup.io\nDate: Wed, 19 Feb 2025 08:30:00\nSubject: Product launch checklist \u2014 action items\n\nHi team,\n\nFollowing yesterday&#x27;s sync, here are ", "attributesHtml": "<div><strong>class:</strong> sender</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">name</span>: <span class=\"lx-attr-value\">Priya</span>}</div>"}, {"index": 1, "class": "recipient", "text": "team@startup.io", "color": "#FEF0C3", "startPos": 34, "endPos": 49, "beforeText": "From: priya.sharma@startup.io\nTo: ", "extractionText": "team@startup.io", "afterText": "\nDate: Wed, 19 Feb 2025 08:30:00\nSubject: Product launch checklist \u2014 action items\n\nHi team,\n\nFollowing yesterday&#x27;s sync, here are the outstanding item", "attributesHtml": "<div><strong>class:</strong> recipient</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">name</span>: <span class=\"lx-attr-value\">team</span>}</div>"}, {"index": 2, "class": "date", "text": "Wed, 19 Feb 2025 08:30:00", "color": "#C8E6C9", "startPos": 56, "endPos": 81, "beforeText": "From: priya.sharma@startup.io\nTo: team@startup.io\nDate: ", "extractionText": "Wed, 19 Feb 2025 08:30:00", "afterText": "\nSubject: Product launch checklist \u2014 action items\n\nHi team,\n\nFollowing yesterday&#x27;s sync, here are the outstanding items:\n\n1. Dev team: complete the pa", "attributesHtml": "<div><strong>class:</strong> date</div><div><strong>attributes:</strong> {}</div>"}, {"index": 3, "class": "subject", "text": "Product launch checklist \u2014 action items", "color": "#EADDFF", "startPos": 91, "endPos": 130, "beforeText": "From: priya.sharma@startup.io\nTo: team@startup.io\nDate: Wed, 19 Feb 2025 08:30:00\nSubject: ", "extractionText": "Product launch checklist \u2014 action items", "afterText": "\n\nHi team,\n\nFollowing yesterday&#x27;s sync, here are the outstanding items:\n\n1. Dev team: complete the payment integration by Feb 24.\n2. Marketing: publis", "attributesHtml": "<div><strong>class:</strong> subject</div><div><strong>attributes:</strong> {}</div>"}, {"index": 4, "class": "action_item", "text": "complete the payment integration by Feb 24.", "color": "#D2E3FC", "startPos": 216, "endPos": 259, "beforeText": "b 2025 08:30:00\nSubject: Product launch checklist \u2014 action items\n\nHi team,\n\nFollowing yesterday&#x27;s sync, here are the outstanding items:\n\n1. Dev team: ", "extractionText": "complete the payment integration by Feb 24.", "afterText": "\n2. Marketing: publish the blog post draft for review by Feb 21.\n3. Design: finalize the landing page hero image today.\n\nLet me know if there are any ", "attributesHtml": "<div><strong>class:</strong> action_item</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">owner</span>: <span class=\"lx-attr-value\">Dev team</span>, <span class=\"lx-attr-key\">deadline</span>: <span class=\"lx-attr-value\">Feb 24</span>}</div>"}, {"index": 5, "class": "action_item", "text": "publish the blog post draft for review by Feb 21.", "color": "#D2E3FC", "startPos": 274, "endPos": 323, "beforeText": " items\n\nHi team,\n\nFollowing yesterday&#x27;s sync, here are the outstanding items:\n\n1. Dev team: complete the payment integration by Feb 24.\n2. Marketing: ", "extractionText": "publish the blog post draft for review by Feb 21.", "afterText": "\n3. Design: finalize the landing page hero image today.\n\nLet me know if there are any blockers. We&#x27;re on a tight deadline!\n\nBest,\nPriya\n\n---\n\nFrom: li", "attributesHtml": "<div><strong>class:</strong> action_item</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">owner</span>: <span class=\"lx-attr-value\">Marketing</span>, <span class=\"lx-attr-key\">deadline</span>: <span class=\"lx-attr-value\">Feb 21</span>}</div>"}, {"index": 6, "class": "action_item", "text": "finalize the landing page hero image today.", "color": "#D2E3FC", "startPos": 335, "endPos": 378, "beforeText": "tstanding items:\n\n1. Dev team: complete the payment integration by Feb 24.\n2. Marketing: publish the blog post draft for review by Feb 21.\n3. Design: ", "extractionText": "finalize the landing page hero image today.", "afterText": "\n\nLet me know if there are any blockers. We&#x27;re on a tight deadline!\n\nBest,\nPriya\n\n---\n\nFrom: liam.oconnor@startup.io\nTo: priya.sharma@startup.io\nDate:", "attributesHtml": "<div><strong>class:</strong> action_item</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">owner</span>: <span class=\"lx-attr-value\">Design</span>, <span class=\"lx-attr-key\">deadline</span>: <span class=\"lx-attr-value\">today</span>}</div>"}, {"index": 7, "class": "action_item", "text": "Let me know if there are any blockers.", "color": "#D2E3FC", "startPos": 380, "endPos": 418, "beforeText": "ayment integration by Feb 24.\n2. Marketing: publish the blog post draft for review by Feb 21.\n3. Design: finalize the landing page hero image today.\n\n", "extractionText": "Let me know if there are any blockers.", "afterText": " We&#x27;re on a tight deadline!\n\nBest,\nPriya\n\n---\n\nFrom: liam.oconnor@startup.io\nTo: priya.sharma@startup.io\nDate: Wed, 19 Feb 2025 09:05:00\nSubject: Re: ", "attributesHtml": "<div><strong>class:</strong> action_item</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">owner</span>: <span class=\"lx-attr-value\">team@startup.io</span>, <span class=\"lx-attr-key\">deadline</span>: <span class=\"lx-attr-value\">N/A</span>}</div>"}, {"index": 8, "class": "sentiment", "text": "We're on a tight deadline!", "color": "#FFDDBE", "startPos": 419, "endPos": 445, "beforeText": "ing: publish the blog post draft for review by Feb 21.\n3. Design: finalize the landing page hero image today.\n\nLet me know if there are any blockers. ", "extractionText": "We&#x27;re on a tight deadline!", "afterText": "\n\nBest,\nPriya\n\n---\n\nFrom: liam.oconnor@startup.io\nTo: priya.sharma@startup.io\nDate: Wed, 19 Feb 2025 09:05:00\nSubject: Re: Product launch checklist \u2014 ", "attributesHtml": "<div><strong>class:</strong> sentiment</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">tone</span>: <span class=\"lx-attr-value\">urgent</span>}</div>"}, {"index": 9, "class": "sender", "text": "liam.oconnor@startup.io", "color": "#F9DEDC", "startPos": 471, "endPos": 494, "beforeText": "1.\n3. Design: finalize the landing page hero image today.\n\nLet me know if there are any blockers. We&#x27;re on a tight deadline!\n\nBest,\nPriya\n\n---\n\nFrom: ", "extractionText": "liam.oconnor@startup.io", "afterText": "\nTo: priya.sharma@startup.io\nDate: Wed, 19 Feb 2025 09:05:00\nSubject: Re: Product launch checklist \u2014 action items\n\nHi Priya,\n\nPayment integration is 8", "attributesHtml": "<div><strong>class:</strong> sender</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">name</span>: <span class=\"lx-attr-value\">Liam</span>}</div>"}, {"index": 10, "class": "recipient", "text": "priya.sharma@startup.io", "color": "#FEF0C3", "startPos": 499, "endPos": 522, "beforeText": "anding page hero image today.\n\nLet me know if there are any blockers. We&#x27;re on a tight deadline!\n\nBest,\nPriya\n\n---\n\nFrom: liam.oconnor@startup.io\nTo: ", "extractionText": "priya.sharma@startup.io", "afterText": "\nDate: Wed, 19 Feb 2025 09:05:00\nSubject: Re: Product launch checklist \u2014 action items\n\nHi Priya,\n\nPayment integration is 80% done \u2014 we hit a Stripe we", "attributesHtml": "<div><strong>class:</strong> recipient</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">name</span>: <span class=\"lx-attr-value\">Priya</span>}</div>"}, {"index": 11, "class": "date", "text": "Wed, 19 Feb 2025 09:05:00", "color": "#C8E6C9", "startPos": 529, "endPos": 554, "beforeText": "\nLet me know if there are any blockers. We&#x27;re on a tight deadline!\n\nBest,\nPriya\n\n---\n\nFrom: liam.oconnor@startup.io\nTo: priya.sharma@startup.io\nDate: ", "extractionText": "Wed, 19 Feb 2025 09:05:00", "afterText": "\nSubject: Re: Product launch checklist \u2014 action items\n\nHi Priya,\n\nPayment integration is 80% done \u2014 we hit a Stripe webhook issue.\nI&#x27;ll need an extens", "attributesHtml": "<div><strong>class:</strong> date</div><div><strong>attributes:</strong> {}</div>"}, {"index": 12, "class": "subject", "text": "Re: Product launch checklist \u2014 action items", "color": "#EADDFF", "startPos": 564, "endPos": 607, "beforeText": "ers. We&#x27;re on a tight deadline!\n\nBest,\nPriya\n\n---\n\nFrom: liam.oconnor@startup.io\nTo: priya.sharma@startup.io\nDate: Wed, 19 Feb 2025 09:05:00\nSubject: ", "extractionText": "Re: Product launch checklist \u2014 action items", "afterText": "\n\nHi Priya,\n\nPayment integration is 80% done \u2014 we hit a Stripe webhook issue.\nI&#x27;ll need an extension until Feb 26. Can you approve that?\n\nAlso flaggin", "attributesHtml": "<div><strong>class:</strong> subject</div><div><strong>attributes:</strong> {}</div>"}, {"index": 13, "class": "sentiment", "text": "Payment integration is 80% done \u2014 we hit a Stripe webhook issue.", "color": "#FFDDBE", "startPos": 620, "endPos": 684, "beforeText": " liam.oconnor@startup.io\nTo: priya.sharma@startup.io\nDate: Wed, 19 Feb 2025 09:05:00\nSubject: Re: Product launch checklist \u2014 action items\n\nHi Priya,\n\n", "extractionText": "Payment integration is 80% done \u2014 we hit a Stripe webhook issue.", "afterText": "\nI&#x27;ll need an extension until Feb 26. Can you approve that?\n\nAlso flagging: we have a staging outage right now, please loop in DevOps immediately.\n\nLi", "attributesHtml": "<div><strong>class:</strong> sentiment</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">tone</span>: <span class=\"lx-attr-value\">negative</span>}</div>"}, {"index": 14, "class": "action_item", "text": "Can you approve that?", "color": "#D2E3FC", "startPos": 722, "endPos": 743, "beforeText": "uct launch checklist \u2014 action items\n\nHi Priya,\n\nPayment integration is 80% done \u2014 we hit a Stripe webhook issue.\nI&#x27;ll need an extension until Feb 26. ", "extractionText": "Can you approve that?", "afterText": "\n\nAlso flagging: we have a staging outage right now, please loop in DevOps immediately.\n\nLiam\n\n---\n\nFrom: devops@startup.io\nTo: team@startup.io\nDate: ", "attributesHtml": "<div><strong>class:</strong> action_item</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">owner</span>: <span class=\"lx-attr-value\">priya.sharma@startup.io</span>, <span class=\"lx-attr-key\">deadline</span>: <span class=\"lx-attr-value\">Feb 26</span>}</div>"}, {"index": 15, "class": "sentiment", "text": "we have a staging outage right now", "color": "#FFDDBE", "startPos": 760, "endPos": 794, "beforeText": "i Priya,\n\nPayment integration is 80% done \u2014 we hit a Stripe webhook issue.\nI&#x27;ll need an extension until Feb 26. Can you approve that?\n\nAlso flagging: ", "extractionText": "we have a staging outage right now", "afterText": ", please loop in DevOps immediately.\n\nLiam\n\n---\n\nFrom: devops@startup.io\nTo: team@startup.io\nDate: Wed, 19 Feb 2025 09:20:00\nSubject: URGENT: Staging ", "attributesHtml": "<div><strong>class:</strong> sentiment</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">tone</span>: <span class=\"lx-attr-value\">urgent</span>}</div>"}, {"index": 16, "class": "action_item", "text": "please loop in DevOps immediately.", "color": "#D2E3FC", "startPos": 796, "endPos": 830, "beforeText": " done \u2014 we hit a Stripe webhook issue.\nI&#x27;ll need an extension until Feb 26. Can you approve that?\n\nAlso flagging: we have a staging outage right now, ", "extractionText": "please loop in DevOps immediately.", "afterText": "\n\nLiam\n\n---\n\nFrom: devops@startup.io\nTo: team@startup.io\nDate: Wed, 19 Feb 2025 09:20:00\nSubject: URGENT: Staging environment restored\n\nStaging is bac", "attributesHtml": "<div><strong>class:</strong> action_item</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">owner</span>: <span class=\"lx-attr-value\">priya.sharma@startup.io</span>, <span class=\"lx-attr-key\">deadline</span>: <span class=\"lx-attr-value\">immediately</span>}</div>"}, {"index": 17, "class": "sender", "text": "devops@startup.io", "color": "#F9DEDC", "startPos": 849, "endPos": 866, "beforeText": "xtension until Feb 26. Can you approve that?\n\nAlso flagging: we have a staging outage right now, please loop in DevOps immediately.\n\nLiam\n\n---\n\nFrom: ", "extractionText": "devops@startup.io", "afterText": "\nTo: team@startup.io\nDate: Wed, 19 Feb 2025 09:20:00\nSubject: URGENT: Staging environment restored\n\nStaging is back online as of 09:18 UTC. Root cause", "attributesHtml": "<div><strong>class:</strong> sender</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">name</span>: <span class=\"lx-attr-value\">DevOps</span>}</div>"}, {"index": 18, "class": "recipient", "text": "team@startup.io", "color": "#FEF0C3", "startPos": 871, "endPos": 886, "beforeText": " Can you approve that?\n\nAlso flagging: we have a staging outage right now, please loop in DevOps immediately.\n\nLiam\n\n---\n\nFrom: devops@startup.io\nTo: ", "extractionText": "team@startup.io", "afterText": "\nDate: Wed, 19 Feb 2025 09:20:00\nSubject: URGENT: Staging environment restored\n\nStaging is back online as of 09:18 UTC. Root cause was a misconfigured", "attributesHtml": "<div><strong>class:</strong> recipient</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">name</span>: <span class=\"lx-attr-value\">team</span>}</div>"}, {"index": 19, "class": "date", "text": "Wed, 19 Feb 2025 09:20:00", "color": "#C8E6C9", "startPos": 893, "endPos": 918, "beforeText": "\n\nAlso flagging: we have a staging outage right now, please loop in DevOps immediately.\n\nLiam\n\n---\n\nFrom: devops@startup.io\nTo: team@startup.io\nDate: ", "extractionText": "Wed, 19 Feb 2025 09:20:00", "afterText": "\nSubject: URGENT: Staging environment restored\n\nStaging is back online as of 09:18 UTC. Root cause was a misconfigured load balancer.\nPost-mortem sche", "attributesHtml": "<div><strong>class:</strong> date</div><div><strong>attributes:</strong> {}</div>"}, {"index": 20, "class": "subject", "text": "URGENT: Staging environment restored", "color": "#EADDFF", "startPos": 928, "endPos": 964, "beforeText": "outage right now, please loop in DevOps immediately.\n\nLiam\n\n---\n\nFrom: devops@startup.io\nTo: team@startup.io\nDate: Wed, 19 Feb 2025 09:20:00\nSubject: ", "extractionText": "URGENT: Staging environment restored", "afterText": "\n\nStaging is back online as of 09:18 UTC. Root cause was a misconfigured load balancer.\nPost-mortem scheduled for Thu Feb 20 at 14:00 UTC. All leads m", "attributesHtml": "<div><strong>class:</strong> subject</div><div><strong>attributes:</strong> {}</div>"}, {"index": 21, "class": "sentiment", "text": "Staging is back online as of 09:18 UTC.", "color": "#FFDDBE", "startPos": 966, "endPos": 1005, "beforeText": "s immediately.\n\nLiam\n\n---\n\nFrom: devops@startup.io\nTo: team@startup.io\nDate: Wed, 19 Feb 2025 09:20:00\nSubject: URGENT: Staging environment restored\n\n", "extractionText": "Staging is back online as of 09:18 UTC.", "afterText": " Root cause was a misconfigured load balancer.\nPost-mortem scheduled for Thu Feb 20 at 14:00 UTC. All leads must attend.\n", "attributesHtml": "<div><strong>class:</strong> sentiment</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">tone</span>: <span class=\"lx-attr-value\">positive</span>}</div>"}, {"index": 22, "class": "action_item", "text": "All leads must attend.", "color": "#D2E3FC", "startPos": 1103, "endPos": 1125, "beforeText": "nt restored\n\nStaging is back online as of 09:18 UTC. Root cause was a misconfigured load balancer.\nPost-mortem scheduled for Thu Feb 20 at 14:00 UTC. ", "extractionText": "All leads must attend.", "afterText": "\n", "attributesHtml": "<div><strong>class:</strong> action_item</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">owner</span>: <span class=\"lx-attr-value\">All leads</span>, <span class=\"lx-attr-key\">deadline</span>: <span class=\"lx-attr-value\">Thu Feb 20 at 14:00 UTC</span>}</div>"}];
+        let currentIndex = 0;
+        let isPlaying = false;
+        let animationInterval = null;
+        let animationSpeed = 1.0;
+
+        function updateDisplay() {
+          const extraction = extractions[currentIndex];
+          if (!extraction) return;
+
+          document.getElementById('attributesContainer').innerHTML = extraction.attributesHtml;
+          document.getElementById('entityInfo').textContent = (currentIndex + 1) + '/' + extractions.length;
+          document.getElementById('posInfo').textContent = '[' + extraction.startPos + '-' + extraction.endPos + ']';
+          document.getElementById('progressSlider').value = currentIndex;
+
+          const playBtn = document.querySelector('.lx-control-btn');
+          if (playBtn) playBtn.textContent = isPlaying ? '⏸ Pause' : '▶️ Play';
+
+          const prevHighlight = document.querySelector('.lx-text-window .lx-current-highlight');
+          if (prevHighlight) prevHighlight.classList.remove('lx-current-highlight');
+          const currentSpan = document.querySelector('.lx-text-window span[data-idx="' + currentIndex + '"]');
+          if (currentSpan) {
+            currentSpan.classList.add('lx-current-highlight');
+            currentSpan.scrollIntoView({block: 'center', behavior: 'smooth'});
+          }
+        }
+
+        function nextExtraction() {
+          currentIndex = (currentIndex + 1) % extractions.length;
+          updateDisplay();
+        }
+
+        function prevExtraction() {
+          currentIndex = (currentIndex - 1 + extractions.length) % extractions.length;
+          updateDisplay();
+        }
+
+        function jumpToExtraction(index) {
+          currentIndex = parseInt(index);
+          updateDisplay();
+        }
+
+        function playPause() {
+          if (isPlaying) {
+            clearInterval(animationInterval);
+            isPlaying = false;
+          } else {
+            animationInterval = setInterval(nextExtraction, animationSpeed * 1000);
+            isPlaying = true;
+          }
+          updateDisplay();
+        }
+
+        window.playPause = playPause;
+        window.nextExtraction = nextExtraction;
+        window.prevExtraction = prevExtraction;
+        window.jumpToExtraction = jumpToExtraction;
+
+        updateDisplay();
+      })();
+    </script>
